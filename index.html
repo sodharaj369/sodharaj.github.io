@@ -1,471 +1,648 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raj Sodha — Quality Engineering &amp; Fintech Systems</title>
+  <title>Raj Sodha — Senior Quality Engineer · Fintech &amp; Enterprise Systems</title>
   <meta
     name="description"
-    content="Raj Sodha — Senior QA Engineer specializing in UK fintech payments, API-to-SQL verification, mobile/web automation, and high-reliability enterprise releases."
+    content="Raj Sodha — Senior Quality Engineer &amp; Dedicated Senior Test Consultant for ParentPay Group (via Waytoweb Solutions). 6+ years validating UK fintech payments, REST APIs, SQL Server integrity, and mobile/web releases."
   />
-  <meta property="og:title" content="Raj Sodha — Quality Engineering & Fintech Systems" />
+  <meta property="og:title" content="Raj Sodha — Quality Engineering &amp; Fintech Systems" />
   <meta
     property="og:description"
-    content="6+ years safeguarding mission-critical payments, enterprise booking platforms, and full-stack releases."
+    content="Zero-surprise releases for mission-critical payments, third-party integrations, and enterprise platforms."
   />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
-    rel="stylesheet" />
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="ambient ambient-a" aria-hidden="true"></div>
-  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <a class="skip-link no-print" href="#main-content">Skip to content</a>
 
-  <!-- Minimal Floating Navigation -->
-  <header class="topbar no-print">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>RAJ SODHA</span>
+  <!-- LCP-Safe Architectural Preloader -->
+  <div id="nxPreloader" class="nx-preloader no-print" aria-hidden="true">
+    <div class="nx-door nx-door-left"></div>
+    <div class="nx-door nx-door-right"></div>
+    <div class="nx-loader-hud">
+      <div class="nx-loader-meta">
+        <span>SYS // RAJ.SODHA</span>
+        <span id="nxLoaderPct">00%</span>
+      </div>
+      <div class="nx-loader-bar">
+        <span id="nxLoaderFill" class="nx-loader-fill"></span>
+      </div>
+      <div class="nx-loader-sub">INITIALIZING QUALITY TELEMETRY</div>
+    </div>
+  </div>
+
+  <!-- GPU Glowing Cursor + Reticle (Desktop Fine Pointer) -->
+  <div id="nxCursorAura" class="nx-cursor-aura no-print" aria-hidden="true"></div>
+  <div id="nxCursorRing" class="nx-cursor-ring no-print" aria-hidden="true">
+    <span class="nx-cursor-pip"></span>
+  </div>
+
+  <!-- Smart Auto-Hide Architectural Navbar -->
+  <header id="nxHeader" class="nx-header no-print">
+    <div class="nx-container nx-header-inner">
+      <a class="nx-brand" href="#chapter-hero">
+        <span class="nx-brand-box">RS</span>
+        <span class="nx-brand-name">RAJ SODHA</span>
+        <span class="nx-brand-role">// QA.SYS</span>
       </a>
 
-      <nav class="nav" aria-label="Primary">
-        <a href="#work" class="nav-link">Case Studies</a>
-        <a href="#inspector" class="nav-link">Methodology</a>
-        <a href="#builds" class="nav-link">Builds</a>
-        <a href="#background" class="nav-link">Background</a>
+      <nav class="nx-nav" aria-label="Primary navigation">
+        <a href="#chapter-cases" class="nx-nav-link">Case Studies</a>
+        <a href="#chapter-inspector" class="nx-nav-link">Verification</a>
+        <a href="#chapter-builds" class="nx-nav-link">Builder Lab</a>
+        <a href="#chapter-background" class="nx-nav-link">Credentials</a>
+        <a href="#chapter-contact" class="nx-nav-link">Contact</a>
       </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-ghost btn-sm" href="Raj-Sodha-Resume.pdf" download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf">
-          CV (PDF)
+      <div class="nx-header-actions">
+        <a
+          class="nx-mono-pill"
+          href="Raj-Sodha-Resume.pdf"
+          download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf"
+        >
+          CV.PDF
         </a>
-        <a class="btn btn-accent btn-sm" href="#contact">Let’s Talk</a>
-        <button id="themeToggle" class="btn btn-icon btn-sm" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
-          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
+        <a class="nx-cta nx-cta-sm nx-magnetic" href="#chapter-contact">
+          <span class="nx-cta-label">INITIATE</span>
+          <span class="nx-cta-arrow" aria-hidden="true">
+            <span class="is-primary">→</span>
+            <span class="is-clone">→</span>
+          </span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Editorial Brand Hero -->
-    <section class="hero container">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">
-            <span class="pulse" aria-hidden="true"></span>
-            <span>Senior Quality Engineer · Fintech &amp; Enterprise Systems</span>
-          </div>
-
-          <h1 class="display-title">
-            Zero-surprise releases for
-            <em>mission-critical</em>
-            payments &amp; platforms.
-          </h1>
-
-          <p class="hero-lead">
-            I’m <strong>Raj Sodha</strong>. For over 6 years, I’ve helped engineering teams ship transaction-heavy
-            UK fintech, SaaS, and enterprise booking software—connecting UI behavior, REST APIs, SQL truth, and
-            production telemetry before users ever feel a bug.
-          </p>
-
-          <div class="hero-actions no-print">
-            <a class="btn btn-accent" href="#work">
-              Explore Selected Work
-              <span aria-hidden="true">↓</span>
-            </a>
-            <button id="copyEmailBtn" class="btn btn-outline" type="button" data-copy="sodharaj369@gmail.com">
-              <span>sodharaj369@gmail.com</span>
-              <span class="mini-pill">Copy</span>
-            </button>
-            <a class="btn btn-ghost" href="Raj-Sodha-Resume.pdf" download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf">
-              Download CV ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Studio Portrait Composition -->
-        <div class="portrait-stage reveal no-print">
-          <div class="portrait-card">
-            <div class="portrait-frame">
-              <img src="profile.jpg" alt="Raj Sodha — Senior Quality Engineer" width="360" height="400" />
-              <div class="portrait-vignette" aria-hidden="true"></div>
+  <main id="main-content">
+    <!-- CHAPTER 01: STICKY OBSIDIAN HERO (z-index: 1) -->
+    <section
+      id="chapter-hero"
+      class="nx-hero-stage nx-chapter"
+      data-chapter="01"
+      data-label="Overview"
+    >
+      <div id="nxHeroSticky" class="nx-hero-sticky">
+        <div class="nx-hero-grid-bg" aria-hidden="true"></div>
+        <div class="nx-container nx-hero-layout">
+          <div class="nx-hero-copy">
+            <div class="nx-eyebrow">
+              <span class="nx-pulse-dot" aria-hidden="true"></span>
+              <span>01 // SENIOR QUALITY ENGINEER · UK FINTECH &amp; ENTERPRISE</span>
             </div>
-            <div class="portrait-caption">
-              <div>
-                <span class="caption-name">Raj Sodha</span>
-                <span class="caption-loc">Ahmedabad · Pune · Mumbai · Remote</span>
+
+            <h1 class="nx-display-hero">
+              <span>ZERO-SURPRISE</span>
+              <span>RELEASES FOR</span>
+              <span class="is-accent">CRITICAL SYSTEMS.</span>
+            </h1>
+
+            <p class="nx-hero-lead">
+              <strong>Raj Sodha</strong> — Dedicated Senior Test Consultant for
+              <strong>ParentPay Group</strong> (via <strong>Waytoweb Solutions</strong>).
+              <strong>6+ years</strong> validating payment rails, third-party integrations,
+              SQL Server truth, and mobile/web releases before users ever see a defect.
+            </p>
+
+            <div class="nx-hero-actions no-print">
+              <a class="nx-cta nx-magnetic" href="#chapter-cases">
+                <span class="nx-cta-label">EXPLORE CASE STUDIES</span>
+                <span class="nx-cta-arrow" aria-hidden="true">
+                  <span class="is-primary">↓</span>
+                  <span class="is-clone">↓</span>
+                </span>
+              </a>
+
+              <button
+                id="copyEmailBtn"
+                class="nx-btn-line"
+                type="button"
+                data-copy="sodharaj369@gmail.com"
+              >
+                <span>sodharaj369@gmail.com</span>
+                <span class="nx-copy-badge">COPY</span>
+              </button>
+
+              <a
+                class="nx-btn-line"
+                href="Raj-Sodha-Resume.pdf"
+                download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf"
+              >
+                <span>DOWNLOAD CV</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- KPI Telemetry Strip (Count-Up) -->
+            <div class="nx-kpi-ledger">
+              <div class="nx-kpi-cell">
+                <span class="nx-kpi-val" data-count="6" data-suffix="+">6+</span>
+                <span class="nx-kpi-lbl">YEARS IN QA</span>
               </div>
-              <span class="caption-tag">6+ YRS QA</span>
+              <div class="nx-kpi-cell">
+                <span class="nx-kpi-val" data-count="3.5" data-decimals="1" data-suffix="+">3.5+</span>
+                <span class="nx-kpi-lbl">YRS PARENTPAY UK</span>
+              </div>
+              <div class="nx-kpi-cell">
+                <span class="nx-kpi-val" data-count="3" data-suffix="-LAYER">3-LAYER</span>
+                <span class="nx-kpi-lbl">UI · API · SQL AUDIT</span>
+              </div>
+              <div class="nx-kpi-cell">
+                <span class="nx-kpi-val" data-count="6" data-suffix="">6</span>
+                <span class="nx-kpi-lbl">SHIPPED REPOS</span>
+              </div>
             </div>
           </div>
-          <div class="floating-chip chip-top">
-            <span class="chip-dot"></span>
-            <span>API → SQL Reconciliation</span>
+
+          <!-- Architectural Reticle Portrait Panel -->
+          <aside class="nx-reticle-wrap no-print" aria-label="Portrait Telemetry Panel">
+            <div id="nxReticlePanel" class="nx-reticle-panel">
+              <span class="nx-corner tl" aria-hidden="true"></span>
+              <span class="nx-corner tr" aria-hidden="true"></span>
+              <span class="nx-corner bl" aria-hidden="true"></span>
+              <span class="nx-corner br" aria-hidden="true"></span>
+
+              <div class="nx-reticle-bar">
+                <span class="nx-live-tag"><i aria-hidden="true"></i> LIVE PROFILE</span>
+                <span id="nxCoordReadout" class="nx-coords">X: 000 · Y: 000</span>
+              </div>
+
+              <div class="nx-portrait-box">
+                <img
+                  src="profile.jpg"
+                  alt="Raj Sodha — Senior Quality Engineer"
+                  width="380"
+                  height="420"
+                />
+                <div class="nx-portrait-scan" aria-hidden="true"></div>
+              </div>
+
+              <div class="nx-reticle-foot">
+                <div>
+                  <span class="nx-rf-name">RAJ SODHA</span>
+                  <span class="nx-rf-meta">AHMEDABAD · PUNE · MUMBAI · REMOTE</span>
+                </div>
+                <span class="nx-rf-code">ID // 369</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: WARM IVORY OVERLAP CURTAIN — AUTHORITY & CASE STUDIES (z-index: 2) -->
+    <section
+      id="chapter-cases"
+      class="nx-curtain nx-ivory nx-chapter"
+      style="z-index: 2;"
+      data-chapter="02"
+      data-label="Case Studies"
+    >
+      <!-- Authority Strip -->
+      <div class="nx-authority-bar">
+        <div class="nx-container nx-authority-inner">
+          <span class="nx-mono-kicker">SYSTEMS &amp; ENTERPRISE DOMAINS</span>
+          <div class="nx-authority-list">
+            <span>PARENTPAY GROUP</span>
+            <span>SHELL</span>
+            <span>INTEL</span>
+            <span>JAGUAR LAND ROVER</span>
+            <span>EUROPEAN UNIVERSITIES</span>
           </div>
-          <div class="floating-chip chip-bottom">
-            <span>Playwright · Appium · Azure Insights</span>
+        </div>
+      </div>
+
+      <div class="nx-container nx-section-pad">
+        <div class="nx-head-block">
+          <span class="nx-mono-kicker">02 // PROOF OF WORK</span>
+          <h2 class="nx-display-sec nx-wipe">WHERE QUALITY PROTECTS REVENUE.</h2>
+          <p class="nx-sec-sub">
+            High-consequence payment systems, multi-system data pipelines, and global enterprise booking workflows.
+          </p>
+        </div>
+
+        <!-- Hairline Architectural Ledger Cases -->
+        <div class="nx-ledger-grid">
+          <article class="nx-ledger-cell nx-ledger-span nx-specular">
+            <div class="nx-cell-top">
+              <span class="nx-cell-idx">CASE // 01</span>
+              <span class="nx-cell-domain">PARENTPAY GROUP (VIA WAYTOWEB SOLUTIONS) · UK REMOTE</span>
+            </div>
+            <h3>EdTech Payments, 3rd-Party Integrations &amp; Data Sync</h3>
+            <p class="nx-cell-desc">
+              3.5+ years as Dedicated Senior Test Consultant safeguarding interconnected UK payment platforms, external
+              partner integrations, and financial reconciliation workflows.
+            </p>
+            <div class="nx-split-notes">
+              <div>
+                <span class="nx-note-k">SCOPE</span>
+                <p>Payment processing, refunds, retries, third-party data exchange, record matching, duplicate handling, and automated file import/export.</p>
+              </div>
+              <div>
+                <span class="nx-note-k">VERIFICATION</span>
+                <p>Postman &amp; Swagger REST checks correlated with SQL Server truth, BrowserStack cross-platform testing, and Azure App Insights telemetry.</p>
+              </div>
+            </div>
+            <div class="nx-cell-tags">
+              <span>Payments &amp; Reconciliation</span>
+              <span>3rd-Party Integrations</span>
+              <span>SQL Server</span>
+              <span>BrowserStack</span>
+              <span>Azure App Insights</span>
+            </div>
+          </article>
+
+          <article class="nx-ledger-cell nx-specular">
+            <div class="nx-cell-top">
+              <span class="nx-cell-idx">CASE // 02</span>
+              <span class="nx-cell-domain">ENTERPRISE SME · WAYTOWEB</span>
+            </div>
+            <h3>Global Enterprise Booking Workflows</h3>
+            <p class="nx-cell-desc">
+              Subject Matter Expert (SME) for high-stakes enterprise booking platforms serving
+              <strong>Shell, Intel, Jaguar Land Rover</strong>, and European universities—owning UAT and Azure DevOps release gates.
+            </p>
+            <div class="nx-cell-tags">
+              <span>Domain SME</span>
+              <span>Azure DevOps</span>
+              <span>UAT &amp; Release QA</span>
+            </div>
+          </article>
+
+          <article class="nx-ledger-cell nx-specular">
+            <div class="nx-cell-top">
+              <span class="nx-cell-idx">CASE // 03</span>
+              <span class="nx-cell-domain">OPEN SOURCE · MOBILE AUTOMATION</span>
+            </div>
+            <h3>ParentPay POS Endurance Framework</h3>
+            <p class="nx-cell-desc">
+              Engineered <strong>POSStressTest</strong>—a modular automated load &amp; endurance testing framework for
+              Android Point of Service terminals under sustained bulk-order stress.
+            </p>
+            <div class="nx-cell-foot">
+              <div class="nx-cell-tags">
+                <span>Node.js</span>
+                <span>WebdriverIO v8</span>
+                <span>Appium v2</span>
+              </div>
+              <a
+                class="nx-link-sweep"
+                href="https://github.com/sodharaj369/POSStressTest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                INSPECT REPO ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: OBSIDIAN CURTAIN — INTERACTIVE 3-LAYER VERIFICATION (z-index: 3) -->
+    <section
+      id="chapter-inspector"
+      class="nx-curtain nx-obsidian nx-chapter"
+      style="z-index: 3;"
+      data-chapter="03"
+      data-label="Verification"
+    >
+      <div class="nx-container nx-section-pad">
+        <div class="nx-inspector-grid">
+          <div class="nx-inspector-left">
+            <span class="nx-mono-kicker">03 // QUALITY METHODOLOGY</span>
+            <h2 class="nx-display-sec nx-wipe">THREE-LAYER AUDIT, NOT SURFACE CLICKING.</h2>
+            <p class="nx-sec-sub">
+              Critical bugs live in the seams—an HTTP 200 that writes duplicate rows, or a retry that breaks ledger
+              parity. Switch scenarios to inspect the trace.
+            </p>
+
+            <div class="nx-scenario-list no-print" role="tablist" aria-label="Verification traces">
+              <button class="nx-scenario-btn active" role="tab" aria-selected="true" data-scenario="payment" type="button">
+                <span class="nx-sc-code">TRACE 01</span>
+                <span class="nx-sc-title">Payment Retry &amp; Refund Audit</span>
+              </button>
+              <button class="nx-scenario-btn" role="tab" aria-selected="false" data-scenario="api" type="button">
+                <span class="nx-sc-code">TRACE 02</span>
+                <span class="nx-sc-title">3rd-Party Integration &amp; SQL Sync</span>
+              </button>
+              <button class="nx-scenario-btn" role="tab" aria-selected="false" data-scenario="prod" type="button">
+                <span class="nx-sc-code">TRACE 03</span>
+                <span class="nx-sc-title">Azure App Insights Production RCA</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="nx-terminal nx-specular" aria-live="polite">
+            <div class="nx-term-head">
+              <span class="nx-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="termTitle" class="nx-term-title">trace://payment-retry-audit</span>
+              <span class="nx-term-status">PASS</span>
+            </div>
+            <div id="termBody" class="nx-term-body"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Authority Strip (Marquee-style clean band) -->
-    <section class="authority-band reveal" aria-label="Systems and enterprise domains">
-      <div class="container authority-inner">
-        <span class="authority-label">Workflows &amp; platforms validated for</span>
-        <div class="authority-logos">
-          <span>PARENTPAY GROUP</span>
-          <span>SHELL</span>
-          <span>INTEL</span>
-          <span>JAGUAR LAND ROVER</span>
-          <span>UK FINTECH &amp; EDTECH</span>
-          <span>EUROPEAN UNIVERSITIES</span>
+    <!-- CHAPTER 04: IVORY PINNED HORIZONTAL TRACK — BUILDER LAB (z-index: 4) -->
+    <section
+      id="chapter-builds"
+      class="nx-curtain nx-ivory nx-track-stage nx-chapter"
+      style="z-index: 4;"
+      data-chapter="04"
+      data-label="Builder Lab"
+    >
+      <div class="nx-track-sticky">
+        <div class="nx-container nx-track-head">
+          <div>
+            <span class="nx-mono-kicker">04 // BUILDER LAB</span>
+            <h2 class="nx-display-sec nx-wipe">TOOLS, EXTENSIONS &amp; AUTOMATION.</h2>
+          </div>
+
+          <div class="nx-track-controls no-print">
+            <button id="trackPrev" class="nx-sq-btn" type="button" aria-label="Scroll projects left">←</button>
+            <button id="trackNext" class="nx-sq-btn" type="button" aria-label="Scroll projects right">→</button>
+          </div>
+        </div>
+
+        <div class="nx-track-viewport">
+          <div id="nxTrack" class="nx-track">
+            <article class="nx-track-card nx-specular">
+              <div class="nx-tc-head">
+                <span>01 / QA FRAMEWORK</span>
+                <span>JAVASCRIPT</span>
+              </div>
+              <h3>POSStressTest</h3>
+              <p>
+                Automated mobile endurance &amp; load suite built for the ParentPay POS Android terminal using Node.js,
+                WebdriverIO v8, and Appium v2.
+              </p>
+              <div class="nx-tc-foot">
+                <span>Node · Appium v2</span>
+                <a class="nx-link-sweep" href="https://github.com/sodharaj369/POSStressTest" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </article>
+
+            <article class="nx-track-card nx-specular">
+              <div class="nx-tc-head">
+                <span>02 / QA UTILITY</span>
+                <span>JAVASCRIPT</span>
+              </div>
+              <h3>LinkChecker</h3>
+              <p>
+                Standalone accessibility &amp; URL health validator with automated screenshot capture and zero-CLI
+                double-click launcher.
+              </p>
+              <div class="nx-tc-foot">
+                <span>Node · Validation</span>
+                <a class="nx-link-sweep" href="https://github.com/sodharaj369/LinkChecker" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </article>
+
+            <article class="nx-track-card nx-specular">
+              <div class="nx-tc-head">
+                <span>03 / QA ARCHITECTURE</span>
+                <span>TYPESCRIPT</span>
+              </div>
+              <h3>QAMate</h3>
+              <p>
+                Structured QA workflow project engineered around a deliberate “Ask first. Think second. Generate last.”
+                testing discipline.
+              </p>
+              <div class="nx-tc-foot">
+                <span>TypeScript</span>
+                <a class="nx-link-sweep" href="https://github.com/sodharaj369/QAMate" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </article>
+
+            <article class="nx-track-card nx-specular">
+              <div class="nx-tc-head">
+                <span>04 / CHROME MV3</span>
+                <span>JAVASCRIPT</span>
+              </div>
+              <h3>Ramos</h3>
+              <p>
+                100% client-side Manifest V3 Chrome extension for business lead extraction, website intelligence,
+                executive discovery, and spreadsheet export.
+              </p>
+              <div class="nx-tc-foot">
+                <span>Zero Backend · MV3</span>
+                <a class="nx-link-sweep" href="https://github.com/sodharaj369/Ramos" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </article>
+
+            <article class="nx-track-card nx-specular">
+              <div class="nx-tc-head">
+                <span>05 / FULL-STACK APP</span>
+                <span>REACT 19</span>
+              </div>
+              <h3>Sales-Intel</h3>
+              <p>
+                Lead discovery &amp; intelligence platform featuring deduplication, CSV import/export, email verification,
+                and sales signal tracking.
+              </p>
+              <div class="nx-tc-foot">
+                <span>TanStack · Supabase</span>
+                <a class="nx-link-sweep" href="https://github.com/sodharaj369/Sales-Intel" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </article>
+
+            <article class="nx-track-card nx-specular">
+              <div class="nx-tc-head">
+                <span>06 / AI CATALOG</span>
+                <span>POWERSHELL</span>
+              </div>
+              <h3>agent-skills</h3>
+              <p>
+                Installable multi-skill Git catalog compatible with <code>npx skills</code>, Claude Code, VS Code
+                Copilot, Cursor, Codex, and Antigravity.
+              </p>
+              <div class="nx-tc-foot">
+                <span>Cross-IDE Skills</span>
+                <a class="nx-link-sweep" href="https://github.com/sodharaj369/agent-skills" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </article>
+
+            <article class="nx-track-card nx-specular">
+              <div class="nx-tc-head">
+                <span>07 / AMBIENT WEB</span>
+                <span>TYPESCRIPT</span>
+              </div>
+              <h3>BETHAK</h3>
+              <p>
+                “A quiet place on the internet” — minimal ambient web space crafted with clean atmosphere and calm
+                interactive design.
+              </p>
+              <div class="nx-tc-foot">
+                <span>Web Experience</span>
+                <a class="nx-link-sweep" href="https://github.com/sodharaj369/bethak-ambient-vibes" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="nx-container nx-track-progress-wrap no-print" aria-hidden="true">
+          <div class="nx-track-bar">
+            <span id="nxTrackProgress" class="nx-track-fill"></span>
+          </div>
+          <span class="nx-mono-kicker">SCROLL TO TRAVERSE · 07 BUILDS</span>
         </div>
       </div>
     </section>
 
-    <!-- Flagship Case Studies (Brand Proof-of-Work, not Resume Bullets) -->
-    <section id="work" class="section container">
-      <div class="section-head reveal">
-        <span class="kicker">01 / Selected Impact</span>
-        <h2>Where quality directly protects revenue.</h2>
-        <p class="section-sub">
-          Instead of a list of job duties, here is how I approach complex payment, enterprise, and mobile systems.
-        </p>
+    <!-- CHAPTER 05: OBSIDIAN TWIN SPLIT-DOOR CURTAIN — BACKGROUND & CREDENTIALS (z-index: 5) -->
+    <section
+      id="chapter-background"
+      class="nx-curtain nx-obsidian nx-split-stage nx-chapter"
+      style="z-index: 5;"
+      data-chapter="05"
+      data-label="Credentials"
+    >
+      <div class="nx-split-doors no-print" aria-hidden="true">
+        <span class="nx-split-left"></span>
+        <span class="nx-split-right"></span>
       </div>
 
-      <div class="cases-grid">
-        <article class="case-card case-featured spotlight reveal">
-          <div class="case-meta">
-            <span class="case-num">CASE 01</span>
-            <span class="case-domain">ParentPay Group (via Waytoweb Solutions) · UK Remote</span>
-          </div>
-          <h3>EdTech Payments, Third-Party Integrations &amp; Data Sync</h3>
-          <p class="case-desc">
-            Serving 3.5+ years as Dedicated Senior Test Consultant for <strong>ParentPay Group</strong>, safeguarding
-            interconnected UK payment platforms, external system integrations, and high-volume financial data pipelines.
-          </p>
-          <div class="case-pillars">
-            <div>
-              <span class="pillar-label">Scope</span>
-              <p>Payment processing, refunds, retries, gateway integrations, third-party data exchange, record matching, duplicate handling, and automated file import/export.</p>
-            </div>
-            <div>
-              <span class="pillar-label">Verification Stack</span>
-              <p>Postman &amp; Swagger API validation, SQL Server reconciliation, BrowserStack cross-platform testing, and Azure App Insights telemetry.</p>
-            </div>
-          </div>
-          <div class="case-tags">
-            <span>Payments &amp; Reconciliation</span>
-            <span>3rd-Party Integrations</span>
-            <span>SQL Server</span>
-            <span>BrowserStack</span>
-            <span>Azure App Insights</span>
-          </div>
-        </article>
+      <div class="nx-container nx-section-pad nx-split-content">
+        <div class="nx-bg-layout">
+          <div>
+            <span class="nx-mono-kicker">05 // CREDENTIALS &amp; STACK</span>
+            <h2 class="nx-display-sec">EXPERIENCE &amp; FOUNDATIONS.</h2>
+            <p class="nx-sec-sub">
+              6+ years across UK fintech, enterprise SaaS, and client delivery—backed by a Computer Science degree and
+              Google Project Management certification.
+            </p>
 
-        <article class="case-card spotlight reveal">
-          <div class="case-meta">
-            <span class="case-num">CASE 02</span>
-            <span class="case-domain">Enterprise SME · Shell, Intel, JLR</span>
-          </div>
-          <h3>Global Enterprise Booking Workflows</h3>
-          <p class="case-desc">
-            Served as Subject Matter Expert (SME) for high-stakes enterprise booking systems used across Shell, Intel,
-            Jaguar Land Rover, and European universities—bridging business logic, UAT, and Agile release gates.
-          </p>
-          <div class="case-tags">
-            <span>Domain SME</span>
-            <span>Azure DevOps Releases</span>
-            <span>Cross-Platform QA</span>
-          </div>
-        </article>
-
-        <article class="case-card spotlight reveal">
-          <div class="case-meta">
-            <span class="case-num">CASE 03</span>
-            <span class="case-domain">Mobile Automation · Open Source</span>
-          </div>
-          <h3>ParentPay POS Endurance &amp; Stress Framework</h3>
-          <p class="case-desc">
-            Built <strong>POSStressTest</strong>—a modular load and endurance automation suite for Android Point of
-            Service devices under sustained bulk-order stress.
-          </p>
-          <div class="case-footer-row">
-            <div class="case-tags">
-              <span>Node.js</span>
-              <span>WebdriverIO v8</span>
+            <div class="nx-stack-chips">
+              <span>Playwright</span>
               <span>Appium v2</span>
+              <span>WebdriverIO</span>
+              <span>BrowserStack</span>
+              <span>Postman &amp; Swagger</span>
+              <span>SQL Server</span>
+              <span>JMeter</span>
+              <span>Azure DevOps</span>
+              <span>Azure App Insights</span>
+              <span>Jira</span>
+              <span>Git</span>
+              <span>Agile Scrum</span>
             </div>
-            <a class="case-link" href="https://github.com/sodharaj369/POSStressTest" target="_blank" rel="noopener noreferrer">
-              Inspect Repo ↗
+          </div>
+
+          <div class="nx-ledger-stack">
+            <div class="nx-stack-row">
+              <div class="nx-sr-head">
+                <strong>ParentPay Group <small>(via Waytoweb Solutions)</small></strong>
+                <span>JUN 2023 – PRESENT</span>
+              </div>
+              <p class="nx-sr-role">Dedicated Senior Test Consultant · UK Remote</p>
+              <p class="nx-sr-note">End-to-end payments, third-party integrations, data sync/mapping, duplicate handling, and BrowserStack testing.</p>
+            </div>
+
+            <div class="nx-stack-row">
+              <div class="nx-sr-head">
+                <strong>Waytoweb Solutions</strong>
+                <span>FEB 2022 – PRESENT</span>
+              </div>
+              <p class="nx-sr-role">Senior QA Engineer (Senior Quality Analyst) · Ahmedabad</p>
+              <p class="nx-sr-note">UK fintech payments, REST API &amp; SQL validation, Azure DevOps releases, and enterprise booking SME (Shell, Intel, JLR).</p>
+            </div>
+
+            <div class="nx-stack-row">
+              <div class="nx-sr-head">
+                <strong>Safal Infotech Pvt. Ltd.</strong>
+                <span>JAN 2020 – FEB 2022</span>
+              </div>
+              <p class="nx-sr-role">QA Executive · Ahmedabad</p>
+              <p class="nx-sr-note">Led QA validation for Request Quote &amp; E-Sign modules (UK clients), web/mobile testing, and defect lifecycle.</p>
+            </div>
+
+            <div class="nx-stack-row">
+              <div class="nx-sr-head">
+                <strong>Education &amp; Certification</strong>
+                <span>2014 – 2020</span>
+              </div>
+              <p class="nx-sr-role">B.Tech CSE (Nirma University) · Diploma CE (L.J. Polytechnic)</p>
+              <p class="nx-sr-note">Google Project Management Professional Certificate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 06: WARM IVORY FINALE CTA (z-index: 6) -->
+    <section
+      id="chapter-contact"
+      class="nx-curtain nx-ivory nx-chapter"
+      style="z-index: 6;"
+      data-chapter="06"
+      data-label="Contact"
+    >
+      <div class="nx-container nx-cta-pad">
+        <div class="nx-cta-grid">
+          <div>
+            <span class="nx-mono-kicker">06 // NEXT RELEASE</span>
+            <h2 class="nx-display-sec nx-wipe">SHIPPING SYSTEMS THAT CAN’T AFFORD A BAD RELEASE?</h2>
+            <p class="nx-sec-sub">
+              Based in Ahmedabad, Gujarat · Open to Senior QA / Test Lead roles in Pune, Mumbai, or Remote.
+            </p>
+          </div>
+
+          <div class="nx-cta-stack no-print">
+            <a class="nx-cta nx-magnetic" href="mailto:sodharaj369@gmail.com">
+              <span class="nx-cta-label">EMAIL SODHARAJ369@GMAIL.COM</span>
+              <span class="nx-cta-arrow" aria-hidden="true">
+                <span class="is-primary">→</span>
+                <span class="is-clone">→</span>
+              </span>
             </a>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- Interactive QA Verification Inspector (Signature Interactive Element) -->
-    <section id="inspector" class="section container">
-      <div class="inspector-shell reveal">
-        <div class="inspector-left">
-          <span class="kicker">02 / How I Think</span>
-          <h2>Three-layer verification, not surface-level clicking.</h2>
-          <p class="section-sub">
-            Most bugs hide between layers—an HTTP 200 that writes bad state, or a retry that double-charges. Pick a
-            scenario to see my verification trace.
-          </p>
-
-          <div class="scenario-tabs no-print" role="tablist" aria-label="Verification scenarios">
-            <button class="scenario-btn active" role="tab" aria-selected="true" data-scenario="payment" type="button">
-              <span class="sc-title">01 · Payment Retry &amp; Refund</span>
-              <span class="sc-sub">Gateway idempotency + SQL ledger match</span>
-            </button>
-            <button class="scenario-btn" role="tab" aria-selected="false" data-scenario="api" type="button">
-              <span class="sc-title">02 · API-to-Database Correlation</span>
-              <span class="sc-sub">Postman/Swagger payload vs. SQL Server truth</span>
-            </button>
-            <button class="scenario-btn" role="tab" aria-selected="false" data-scenario="prod" type="button">
-              <span class="sc-title">03 · Production Incident RCA</span>
-              <span class="sc-sub">Azure App Insights trace + release sign-off</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="inspector-terminal" aria-live="polite">
-          <div class="term-bar">
-            <div class="term-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+            <div class="nx-cta-links">
+              <a class="nx-link-sweep" href="https://www.linkedin.com/in/sodharaj369/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+              <a class="nx-link-sweep" href="https://github.com/sodharaj369" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              <a class="nx-link-sweep" href="tel:+919727099018">+91 97270 99018</a>
+              <a class="nx-link-sweep" href="Raj-Sodha-Resume.pdf" download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf">RESUME.PDF ↓</a>
             </div>
-            <span id="termTitle" class="term-title">trace://payment-retry-audit</span>
-            <span class="term-badge">VERIFIED</span>
-          </div>
-          <div id="termBody" class="term-body"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Builder Lab (GitHub Showcase) -->
-    <section id="builds" class="section container">
-      <div class="section-head section-head-row reveal">
-        <div>
-          <span class="kicker">03 / Builder Lab</span>
-          <h2>Tools, extensions &amp; automation I’ve shipped.</h2>
-        </div>
-        <div class="filter-group no-print" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all" type="button">All</button>
-          <button class="filter-btn" data-filter="qa" type="button">QA &amp; Automation</button>
-          <button class="filter-btn" data-filter="web" type="button">Products &amp; Extensions</button>
-          <button class="filter-btn" data-filter="ai" type="button">AI Tooling</button>
-        </div>
-      </div>
-
-      <div class="builds-grid">
-        <article class="build-card spotlight reveal" data-category="qa">
-          <div class="build-top">
-            <span class="build-tag">QA Utility</span>
-            <span class="build-lang">JavaScript</span>
-          </div>
-          <h3>LinkChecker</h3>
-          <p>
-            Standalone accessibility &amp; URL health validator with automated screenshot capture and a double-click
-            launcher for non-technical teams.
-          </p>
-          <div class="build-foot">
-            <span>Node.js · Zero-CLI</span>
-            <a href="https://github.com/sodharaj369/LinkChecker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="build-card spotlight reveal" data-category="qa">
-          <div class="build-top">
-            <span class="build-tag">QA Architecture</span>
-            <span class="build-lang">TypeScript</span>
-          </div>
-          <h3>QAMate</h3>
-          <p>
-            Structured QA workflow project built around a deliberate “Ask first. Think second. Generate last.” testing
-            discipline.
-          </p>
-          <div class="build-foot">
-            <span>TypeScript · Workflows</span>
-            <a href="https://github.com/sodharaj369/QAMate" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="build-card spotlight reveal" data-category="web">
-          <div class="build-top">
-            <span class="build-tag">Chrome MV3</span>
-            <span class="build-lang">JavaScript</span>
-          </div>
-          <h3>Ramos</h3>
-          <p>
-            100% client-side Manifest V3 Chrome extension for business lead extraction, website intelligence, executive
-            discovery, and spreadsheet export.
-          </p>
-          <div class="build-foot">
-            <span>Zero Backend · MV3</span>
-            <a href="https://github.com/sodharaj369/Ramos" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="build-card spotlight reveal" data-category="web">
-          <div class="build-top">
-            <span class="build-tag">Full-Stack App</span>
-            <span class="build-lang">React 19</span>
-          </div>
-          <h3>Sales-Intel</h3>
-          <p>
-            Lead management &amp; intelligence platform featuring deduplication, CSV pipelines, email verification, and
-            sales signal tracking.
-          </p>
-          <div class="build-foot">
-            <span>TanStack Start · Supabase</span>
-            <a href="https://github.com/sodharaj369/Sales-Intel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="build-card spotlight reveal" data-category="ai">
-          <div class="build-top">
-            <span class="build-tag">AI Catalog</span>
-            <span class="build-lang">PowerShell</span>
-          </div>
-          <h3>agent-skills</h3>
-          <p>
-            Multi-skill Git catalog compatible with <code>npx skills</code>, Claude Code, VS Code Copilot, Cursor,
-            OpenAI Codex, and Antigravity.
-          </p>
-          <div class="build-foot">
-            <span>Cross-IDE · Skills</span>
-            <a href="https://github.com/sodharaj369/agent-skills" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="build-card spotlight reveal" data-category="web">
-          <div class="build-top">
-            <span class="build-tag">Ambient Web</span>
-            <span class="build-lang">TypeScript</span>
-          </div>
-          <h3>BETHAK</h3>
-          <p>
-            “A quiet place on the internet” — minimal ambient web space crafted with clean visual atmosphere and calm
-            interactive design.
-          </p>
-          <div class="build-foot">
-            <span>Web Experience</span>
-            <a href="https://github.com/sodharaj369/bethak-ambient-vibes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Compact Career & Credentials (Available without dominating like a CV) -->
-    <section id="background" class="section container">
-      <div class="background-grid reveal">
-        <div class="bg-col">
-          <span class="kicker">04 / Background</span>
-          <h2>Experience &amp; Credentials</h2>
-          <p class="section-sub">
-            Over 6 years across UK fintech, enterprise SaaS, and client delivery—backed by a Computer Science degree and
-            Project Management certification.
-          </p>
-          <div class="stack-compact">
-            <span>Playwright</span>
-            <span>Appium v2</span>
-            <span>WebdriverIO</span>
-            <span>BrowserStack</span>
-            <span>Postman &amp; Swagger</span>
-            <span>SQL Server</span>
-            <span>JMeter</span>
-            <span>Azure DevOps</span>
-            <span>Azure App Insights</span>
-            <span>Jira</span>
-          </div>
-        </div>
-
-        <div class="bg-list">
-          <div class="bg-item">
-            <div class="bg-item-top">
-              <strong>ParentPay Group <small>(via Waytoweb Solutions)</small></strong>
-              <span>Jun 2023 – Present</span>
-            </div>
-            <p class="bg-role">Dedicated Senior Test Consultant · UK Remote</p>
-            <p class="bg-note">End-to-end payment workflows, third-party integrations, data sync/mapping, duplicate handling, and BrowserStack testing.</p>
           </div>
 
-          <div class="bg-item">
-            <div class="bg-item-top">
-              <strong>Waytoweb Solutions</strong>
-              <span>Feb 2022 – Present</span>
-            </div>
-            <p class="bg-role">Senior QA Engineer (Senior Quality Analyst) · Ahmedabad</p>
-            <p class="bg-note">UK fintech payments, REST API &amp; SQL validation, Azure DevOps releases, and enterprise booking SME (Shell, Intel, JLR).</p>
-          </div>
-
-          <div class="bg-item">
-            <div class="bg-item-top">
-              <strong>Safal Infotech Pvt. Ltd.</strong>
-              <span>Jan 2020 – Feb 2022</span>
-            </div>
-            <p class="bg-role">QA Executive · Ahmedabad</p>
-            <p class="bg-note">Led QA for Request Quote &amp; E-Sign modules (UK clients), web/mobile testing, and defect lifecycle.</p>
-          </div>
-
-          <div class="bg-item">
-            <div class="bg-item-top">
-              <strong>Education &amp; Certification</strong>
-              <span>2014 – 2020</span>
-            </div>
-            <p class="bg-role">B.Tech CSE (Nirma University) · Diploma CE (L.J. Polytechnic)</p>
-            <p class="bg-note">Google Project Management Professional Certificate.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Closing Brand CTA -->
-    <section id="contact" class="section container">
-      <div class="cta-banner spotlight reveal">
-        <div class="cta-copy">
-          <span class="kicker">Available for Senior QA / Quality Lead Roles</span>
-          <h2>Shipping systems that can’t afford a bad release?</h2>
-          <p>
-            Based in Ahmedabad and open to opportunities in Pune, Mumbai, or Remote. Let’s connect.
+          <p class="print-only">
+            +91 9727099018 · sodharaj369@gmail.com · linkedin.com/in/sodharaj369 · github.com/sodharaj369
           </p>
         </div>
-        <div class="cta-buttons no-print">
-          <a class="btn btn-accent" href="mailto:sodharaj369@gmail.com">Email Raj</a>
-          <a class="btn btn-outline" href="https://www.linkedin.com/in/sodharaj369/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="btn btn-outline" href="https://github.com/sodharaj369" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn btn-ghost" href="Raj-Sodha-Resume.pdf" download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf">Resume PDF</a>
-        </div>
-        <p class="print-only">
-          sodharaj369@gmail.com · +91 9727099018 · linkedin.com/in/sodharaj369 · github.com/sodharaj369
-        </p>
       </div>
     </section>
   </main>
 
-  <footer class="footer no-print">
-    <div class="container footer-inner">
-      <span>Raj Sodha · Quality Engineering &amp; Fintech Systems</span>
-      <span>© <span id="year"></span></span>
+  <!-- Footer (z-index: 6) -->
+  <footer class="nx-footer no-print" style="z-index: 6;">
+    <div class="nx-container nx-footer-inner">
+      <span>RAJ SODHA // QUALITY ENGINEERING &amp; FINTECH SYSTEMS</span>
+      <span>© <span id="year"></span> · AHMEDABAD, INDIA</span>
     </div>
   </footer>
 
-  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+  <!-- Bottom-Left Chapter Telemetry HUD -->
+  <aside id="nxHud" class="nx-hud no-print" aria-label="Chapter Navigation HUD">
+    <div class="nx-hud-top">
+      <span id="nxHudCounter" class="nx-hud-counter">01 / 06</span>
+      <span id="nxHudLabel" class="nx-hud-label">Overview</span>
+    </div>
+    <div id="nxHudTicks" class="nx-hud-ticks" role="navigation" aria-label="Jump to chapter"></div>
+    <button id="nxMotionToggle" class="nx-hud-motion" type="button">MOTION: ON</button>
+  </aside>
+
+  <div id="toast" class="nx-toast no-print" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
-
 </html>
