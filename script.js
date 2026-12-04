@@ -210,6 +210,27 @@
         },
       ],
     },
+    deploy: {
+      title: "post-deploy-smoke-audit",
+      steps: [
+        {
+          layer: "01 · Auth & Environment Gate",
+          detail: "Verify target baseUrl login, required dashboard menus, and test config before validation.",
+        },
+        {
+          layer: "02 · Booking Lifecycle (Create · Modify · Repeat)",
+          detail: "Run continuous Playwright session with automatic popup dismissal and slot-conflict retry.",
+        },
+        {
+          layer: "03 · Reports & CSV/Excel Export Check",
+          detail: "Confirm bookings appear in Daily Report & Booking List and verify generated CSV exports.",
+        },
+        {
+          layer: "04 · Audit Report & Release Sign-Off",
+          detail: "Inspect HTML/Excel audit summary and validation screenshots to approve or block release.",
+        },
+      ],
+    },
   };
 
   function renderScenario(key) {
