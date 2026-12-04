@@ -9,6 +9,64 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // =========================================================
+  // SUBTLE CURSOR GLOW & CARD SPOTLIGHT SHEEN
+  // =========================================================
+  const cursorGlow = document.getElementById("cursorGlow");
+  const isFineDesktop =
+    window.matchMedia &&
+    window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+
+  if (cursorGlow && isFineDesktop && !reducedMotion) {
+    let tx = -200;
+    let ty = -200;
+    let cx = -200;
+    let cy = -200;
+    let glowRaf = 0;
+
+    function tickGlow() {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      cursorGlow.style.transform =
+        "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+
+      if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+        glowRaf = requestAnimationFrame(tickGlow);
+      } else {
+        glowRaf = 0;
+      }
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        document.body.classList.add("cursor-active");
+        if (!glowRaf) glowRaf = requestAnimationFrame(tickGlow);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", () => {
+      document.body.classList.remove("cursor-active");
+    });
+
+    document
+      .querySelectorAll(".case-card, .track-card, .exp-card, .terminal, .portrait-card")
+      .forEach((card) => {
+        card.addEventListener(
+          "pointermove",
+          (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", e.clientX - r.left + "px");
+            card.style.setProperty("--my", e.clientY - r.top + "px");
+          },
+          { passive: true }
+        );
+      });
+  }
+
+  // =========================================================
   // 0. SMOOTH SPLIT-DOOR PRELOADER (LCP-safe & bfcache-safe)
   // =========================================================
   const preloader = document.getElementById("sitePreloader");
@@ -278,6 +336,7 @@
   }
 
   // Lerp State for Smooth Transitions
+  const scrollProgress = document.getElementById("scrollProgress");
   let targetHeroP = 0;
   let currHeroP = 0;
   let targetTrackP = 0;
@@ -290,6 +349,12 @@
     const y = window.scrollY;
     const vh = window.innerHeight || 800;
     const isDesktop = window.innerWidth >= 1024;
+
+    if (scrollProgress) {
+      const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
+      const pct = clamp01(y / docMax);
+      scrollProgress.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+    }
 
     if (header) {
       if (isDesktop && y > 140 && y > lastScrollY + 4) {

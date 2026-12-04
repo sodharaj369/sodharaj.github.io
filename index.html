@@ -87,6 +87,10 @@
 <body>
   <a class="skip-link no-print" href="#main-content">Skip to content</a>
 
+  <!-- Top Scroll Progress Hairline & Subtle Cursor Glow -->
+  <div id="scrollProgress" class="scroll-progress no-print" aria-hidden="true"></div>
+  <div id="cursorGlow" class="cursor-glow no-print" aria-hidden="true"></div>
+
   <!-- Smooth Split-Door Preloader -->
   <div id="sitePreloader" class="site-preloader no-print" aria-hidden="true">
     <div class="loader-door loader-door-left"></div>
@@ -119,7 +123,8 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-ghost btn-sm header-cv" href="Raj-Sodha-Resume.pdf" download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf">
+        <a class="btn btn-ghost btn-sm header-cv" href="Raj-Sodha-Resume.pdf"
+          download="Raj_Sodha_Senior_QA_Engineer_Resume.pdf">
           Resume PDF
         </a>
         <a class="btn btn-accent btn-sm" href="#chapter-contact">Get in Touch</a>
@@ -193,7 +198,8 @@
           <aside class="portrait-col hero-enter no-print" style="--d: 180ms;" aria-label="Raj Sodha portrait">
             <div class="portrait-card">
               <div class="portrait-frame">
-                <img src="profile.jpg?v=2" alt="Raj Sodha — Senior Quality Engineer" width="380" height="420" fetchpriority="high" decoding="async" />
+                <img src="profile.jpg?v=2" alt="Raj Sodha — Senior Quality Engineer" width="380" height="420"
+                  fetchpriority="high" decoding="async" />
               </div>
               <div class="portrait-meta">
                 <div>
@@ -251,7 +257,8 @@
             <div class="case-trio">
               <div>
                 <span class="split-label">Risk Spotted (Anonymised)</span>
-                <p>Push notifications silently failed when device <strong>FCM tokens</strong> went stale across re-logins
+                <p>Push notifications silently failed when device <strong>FCM tokens</strong> went stale across
+                  re-logins
                   or app updates—even while the client UI showed the flow as complete.</p>
               </div>
               <div>
@@ -263,7 +270,8 @@
               <div>
                 <span class="split-label">Fix &amp; Ongoing Scope</span>
                 <p>Verified stale FCM tokens rotate cleanly on auth refresh and dispatch states match DB/App Insights
-                  logs—alongside payment retries, refunds, record matching, duplicate handling, and BrowserStack testing.</p>
+                  logs—alongside payment retries, refunds, record matching, duplicate handling, and BrowserStack
+                  testing.</p>
               </div>
             </div>
             <div class="tag-row">
@@ -284,9 +292,9 @@
             <h3>Release Ownership, Risk Prioritisation &amp; Mentoring</h3>
             <p class="case-desc">
               Served as <strong>Domain SME</strong> for enterprise booking platforms used by <strong>Shell, Intel,
-              Jaguar Land Rover</strong>, and European universities—owning pre-release <strong>Azure DevOps</strong>
+                Jaguar Land Rover</strong>, and European universities—owning pre-release <strong>Azure DevOps</strong>
               sign-off, prioritising risk-based coverage under tight deadlines, and <strong>training junior QA
-              engineers</strong> on test design and defect triage.
+                engineers</strong> on test design and defect triage.
             </p>
             <div class="tag-row">
               <span>Release Sign-Off</span>
@@ -306,7 +314,7 @@
               Built <strong>POSStressTest</strong> during the <strong>Xamarin-to-.NET MAUI upgrade</strong> to benchmark
               performance and stability before major POS builds. Includes <strong>Normal</strong> (human-paced) and
               <strong>Rapid</strong> (max-speed load testing to surface timing errors) modes, plus <strong>self-healing
-              ADB recovery</strong> that auto-detects and reconnects dropped devices during unattended runs.
+                ADB recovery</strong> that auto-detects and reconnects dropped devices during unattended runs.
             </p>
             <div class="case-foot">
               <div class="tag-row">
@@ -367,6 +375,30 @@
               <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span id="termTitle" class="term-title">payment-retry-audit</span>
               <span class="term-badge">Verified</span>
+            </div>
+            <!-- Animated QA Pipeline Motion Graphic -->
+            <div class="pipeline-strip" aria-hidden="true">
+              <svg class="pipeline-svg" viewBox="0 0 420 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="36" y1="22" x2="384" y2="22" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+                <line class="pipeline-flow" x1="36" y1="22" x2="384" y2="22" stroke="#3b82f6" stroke-width="2"
+                  stroke-dasharray="48 160" stroke-linecap="round" />
+                <g class="pipe-node">
+                  <circle cx="36" cy="22" r="14" fill="#111115" stroke="rgba(96,165,250,0.45)" />
+                  <text x="36" y="25" text-anchor="middle" fill="#e4e4e7" font-size="9" font-family="JetBrains Mono, monospace">UI</text>
+                </g>
+                <g class="pipe-node">
+                  <circle cx="152" cy="22" r="14" fill="#111115" stroke="rgba(96,165,250,0.45)" />
+                  <text x="152" y="25" text-anchor="middle" fill="#e4e4e7" font-size="9" font-family="JetBrains Mono, monospace">API</text>
+                </g>
+                <g class="pipe-node">
+                  <circle cx="268" cy="22" r="14" fill="#111115" stroke="rgba(96,165,250,0.45)" />
+                  <text x="268" y="25" text-anchor="middle" fill="#e4e4e7" font-size="9" font-family="JetBrains Mono, monospace">SQL</text>
+                </g>
+                <g class="pipe-node">
+                  <circle cx="384" cy="22" r="14" fill="#111115" stroke="rgba(16,185,129,0.55)" />
+                  <text x="384" y="25" text-anchor="middle" fill="#34d399" font-size="8.5" font-family="JetBrains Mono, monospace">OK</text>
+                </g>
+              </svg>
             </div>
             <div id="termBody" class="term-body"></div>
           </div>

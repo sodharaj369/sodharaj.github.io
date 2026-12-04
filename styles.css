@@ -85,6 +85,92 @@ button {
 }
 
 /* =========================================================
+   TOP SCROLL PROGRESS + SUBTLE CURSOR GLOW
+   ========================================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 120;
+  background: linear-gradient(90deg, var(--accent), #60a5fa, var(--emerald));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-glow {
+  display: none;
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .cursor-glow {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 150px;
+    margin-left: -75px;
+    margin-top: -75px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 115;
+    opacity: 0;
+    background: radial-gradient(
+      circle,
+      rgba(59, 130, 246, 0.14) 0%,
+      rgba(59, 130, 246, 0.05) 42%,
+      transparent 72%
+    );
+    transition: opacity 0.25s ease;
+    will-change: transform;
+  }
+
+  body.cursor-active .cursor-glow {
+    opacity: 1;
+  }
+}
+
+/* Subtle Card Spotlight Sheen */
+.case-card,
+.track-card,
+.exp-card,
+.terminal,
+.portrait-card {
+  position: relative;
+}
+
+.case-card::before,
+.track-card::before,
+.exp-card::before,
+.terminal::before,
+.portrait-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.09),
+    transparent 70%
+  );
+}
+
+.case-card:hover::before,
+.track-card:hover::before,
+.exp-card:hover::before,
+.terminal:hover::before,
+.portrait-card:hover::before {
+  opacity: 1;
+}
+
+/* =========================================================
    SMOOTH SPLIT-DOOR PRELOADER (Carbon + Cobalt)
    ========================================================= */
 .site-preloader {
@@ -968,6 +1054,32 @@ button {
   font-size: 0.68rem;
 }
 
+/* Animated QA Pipeline Motion Graphic */
+.pipeline-strip {
+  padding: 12px 16px 4px;
+  background: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.pipeline-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pipeline-flow {
+  animation: pipePulse 2.4s linear infinite;
+}
+
+@keyframes pipePulse {
+  from {
+    stroke-dashoffset: 208;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .term-body {
   padding: 20px;
   font-family: var(--font-mono);
@@ -1387,12 +1499,14 @@ button {
     scroll-behavior: auto;
   }
 
-  .site-preloader {
+  .site-preloader,
+  .cursor-glow {
     display: none !important;
   }
 
   .hero-enter,
-  .trace-row {
+  .trace-row,
+  .pipeline-flow {
     animation: none !important;
   }
 
@@ -1495,6 +1609,8 @@ button {
 @media print {
 
   .no-print,
+  .scroll-progress,
+  .cursor-glow,
   .site-preloader,
   .site-header,
   .chapter-hud {
