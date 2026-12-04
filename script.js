@@ -1,18 +1,24 @@
 (function () {
   const root = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
-  const printBtn = document.getElementById("printBtn");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const toastEl = document.getElementById("toast");
+  const yearEl = document.getElementById("year");
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+  const buildCards = document.querySelectorAll(".build-card");
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll("main section[id]");
+  const scenarioBtns = document.querySelectorAll(".scenario-btn");
+  const termTitle = document.getElementById("termTitle");
+  const termBody = document.getElementById("termBody");
 
-  // Enable progressive reveal animations
   root.classList.add("js-ready");
 
-  // Theme initialization (default dark, supports light toggle)
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // Theme initialization
   const savedTheme = localStorage.getItem("theme");
   if (savedTheme === "light") {
     root.setAttribute("data-theme", "light");
@@ -28,12 +34,6 @@
         root.removeAttribute("data-theme");
       }
       localStorage.setItem("theme", next);
-    });
-  }
-
-  if (printBtn) {
-    printBtn.addEventListener("click", () => {
-      window.print();
     });
   }
 
@@ -62,24 +62,135 @@
     });
   }
 
-  // Project category filter
+  // Interactive Verification Trace Scenarios
+  const scenarios = {
+    payment: {
+      title: "trace://payment-retry-audit",
+      steps: [
+        {
+          layer: "[01 · UI & Checkout Flow]",
+          detail: "Simulate interrupted network during 3DS / gateway callback and trigger controlled retry.",
+        },
+        {
+          layer: "[02 · REST API (Postman / Swagger)]",
+          detail: "Verify idempotency key prevents duplicate charge; assert status transitions & refund rules.",
+        },
+        {
+          layer: "[03 · SQL Server Ledger]",
+          detail: "Correlate transaction_id, settlement amount, and refund status across ledger & audit tables.",
+        },
+        {
+          layer: "[04 · Azure App Insights]",
+          detail: "Confirm zero unhandled exceptions or orphaned retry jobs before release sign-off.",
+        },
+      ],
+    },
+    api: {
+      title: "trace://api-to-sql-correlation",
+      steps: [
+        {
+          layer: "[01 · Auth & Contract Check]",
+          detail: "Validate token scope, boundary inputs, and schema rules in Swagger / Postman suites.",
+        },
+        {
+          layer: "[02 · Business Rule Matrix]",
+          detail: "Test negative paths, currency rounding, permissions, and malformed payloads.",
+        },
+        {
+          layer: "[03 · Database State Assertion]",
+          detail: "Query SQL Server directly to ensure API response matches persisted rows, not cached DTOs.",
+        },
+        {
+          layer: "[04 · UI State Sync]",
+          detail: "Verify web & mobile views reflect final backend truth without stale client state.",
+        },
+      ],
+    },
+    prod: {
+      title: "trace://production-incident-rca",
+      steps: [
+        {
+          layer: "[01 · Telemetry Triage]",
+          detail: "Query Azure Application Insights logs, dependency failures, and exception timestamps.",
+        },
+        {
+          layer: "[02 · Minimal Repro & Data Check]",
+          detail: "Reconstruct exact request payload and inspect affected SQL records for root cause.",
+        },
+        {
+          layer: "[03 · Regression Guardrail]",
+          detail: "Convert root cause into repeatable API / Playwright / Appium test cases.",
+        },
+        {
+          layer: "[04 · Azure DevOps Release Gate]",
+          detail: "Validate deployment pipeline and smoke checks in staging before production rollout.",
+        },
+      ],
+    },
+  };
+
+  function renderScenario(key) {
+    const data = scenarios[key] || scenarios.payment;
+    if (termTitle) termTitle.textContent = data.title;
+    if (!termBody) return;
+
+    termBody.replaceChildren();
+    data.steps.forEach((step) => {
+      const box = document.createElement("div");
+      box.className = "trace-step";
+
+      const layer = document.createElement("span");
+      layer.className = "trace-layer";
+      layer.textContent = step.layer;
+
+      const detail = document.createElement("span");
+      detail.className = "trace-detail";
+      detail.textContent = step.detail;
+
+      box.append(layer, detail);
+      termBody.appendChild(box);
+    });
+  }
+
+  renderScenario("payment");
+
+  scenarioBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      scenarioBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderScenario(btn.dataset.scenario || "payment");
+    });
+  });
+
+  // Builder Lab category filters
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.dataset.filter || "all";
       filterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
 
-      projectCards.forEach((card) => {
+      buildCards.forEach((card) => {
         const match = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("hidden", !match);
-        if (match) {
-          card.classList.add("in-view");
-        }
+        if (match) card.classList.add("in-view");
       });
     });
   });
 
-  // Scroll-reveal via IntersectionObserver
+  // Mouse spotlight glow on cards
+  document.querySelectorAll(".spotlight").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - rect.left + "px");
+      card.style.setProperty("--my", e.clientY - rect.top + "px");
+    });
+  });
+
+  // Scroll-reveal
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -98,7 +209,7 @@
     revealEls.forEach((el) => el.classList.add("in-view"));
   }
 
-  // Active navigation link highlighting
+  // Active nav highlighting
   if ("IntersectionObserver" in window && sections.length && navLinks.length) {
     const navObserver = new IntersectionObserver(
       (entries) => {
