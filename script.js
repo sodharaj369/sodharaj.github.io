@@ -238,6 +238,7 @@
   let currTrackP = 0;
   let lastScrollY = window.scrollY;
   let animRaf = 0;
+  let isInitialSync = true;
 
   function computeScrollTargets() {
     const y = window.scrollY;
@@ -284,6 +285,15 @@
       navLinks.forEach((link) => {
         link.classList.toggle("active", link.getAttribute("href") === "#" + activeId);
       });
+    }
+
+    if (isInitialSync) {
+      isInitialSync = false;
+      currHeroP = targetHeroP;
+      currTrackP = targetTrackP;
+      root.style.setProperty("--p-hero", currHeroP.toFixed(4));
+      root.style.setProperty("--p-track", currTrackP.toFixed(4));
+      return;
     }
 
     if (!animRaf) {
