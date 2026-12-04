@@ -1,64 +1,15 @@
 (function () {
   const root = document.documentElement;
-  const body = document.body;
   const reducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isDesktopPointer = () =>
-    window.matchMedia &&
-    window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
 
-  let motionPaused = reducedMotion;
+  root.classList.add("js-ready");
 
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // =========================================================
-  // 1. LCP-SAFE ARCHITECTURAL PRELOADER
-  // =========================================================
-  const preloader = document.getElementById("nxPreloader");
-  const loaderPct = document.getElementById("nxLoaderPct");
-  const loaderFill = document.getElementById("nxLoaderFill");
-
-  function openPreloader() {
-    if (!preloader || preloader.classList.contains("is-opening")) return;
-    if (loaderPct) loaderPct.textContent = "100%";
-    if (loaderFill) loaderFill.style.transform = "scaleX(1)";
-    preloader.classList.add("is-opening");
-    setTimeout(() => {
-      preloader.classList.add("is-done");
-    }, 410);
-  }
-
-  if (preloader && !reducedMotion) {
-    const seen = sessionStorage.getItem("nx_seen") === "1";
-    const sweepMs = seen ? 160 : 280;
-    const start = performance.now();
-
-    function stepLoader(now) {
-      const p = Math.min(1, (now - start) / sweepMs);
-      if (loaderPct) loaderPct.textContent = String(Math.round(p * 100)).padStart(2, "0") + "%";
-      if (loaderFill) loaderFill.style.transform = "scaleX(" + p.toFixed(3) + ")";
-      if (p < 1) {
-        requestAnimationFrame(stepLoader);
-      } else {
-        sessionStorage.setItem("nx_seen", "1");
-        openPreloader();
-      }
-    }
-    requestAnimationFrame(stepLoader);
-    setTimeout(openPreloader, 950);
-  } else if (preloader) {
-    preloader.classList.add("is-done");
-  }
-
-  window.addEventListener("pageshow", () => {
-    if (preloader) {
-      preloader.classList.add("is-opening", "is-done");
-    }
-  });
-
-  // =========================================================
-  // 2. TOAST + ONE-CLICK EMAIL COPY
+  // 1. COPY EMAIL + TOAST
   // =========================================================
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const toastEl = document.getElementById("toast");
@@ -77,7 +28,7 @@
       const email = copyEmailBtn.dataset.copy || "sodharaj369@gmail.com";
       try {
         await navigator.clipboard.writeText(email);
-        showToast("COPIED // " + email);
+        showToast("Copied " + email);
       } catch {
         window.location.href = "mailto:" + email;
       }
@@ -85,72 +36,72 @@
   }
 
   // =========================================================
-  // 3. INTERACTIVE 3-LAYER VERIFICATION TERMINAL
+  // 2. INTERACTIVE 3-LAYER VERIFICATION TERMINAL (Staggered)
   // =========================================================
-  const scenarioBtns = document.querySelectorAll(".nx-scenario-btn");
+  const scenarioBtns = document.querySelectorAll(".scenario-btn");
   const termTitle = document.getElementById("termTitle");
   const termBody = document.getElementById("termBody");
 
   const scenarios = {
     payment: {
-      title: "trace://payment-retry-audit",
+      title: "payment-retry-audit",
       steps: [
         {
-          layer: "[01 // CHECKOUT & RETRY FLOW]",
+          layer: "01 · Checkout & Retry Flow",
           detail: "Simulate gateway timeout during 3DS callback and execute controlled payment retry.",
         },
         {
-          layer: "[02 // POSTMAN & SWAGGER REST]",
-          detail: "Assert idempotency keys block duplicate debits; verify refund & settlement state transitions.",
+          layer: "02 · Postman & Swagger REST",
+          detail: "Assert idempotency keys prevent duplicate debits; verify refund & settlement state transitions.",
         },
         {
-          layer: "[03 // SQL SERVER RECONCILIATION]",
+          layer: "03 · SQL Server Reconciliation",
           detail: "Correlate transaction_id, net amount, and gateway status across ledger & audit tables.",
         },
         {
-          layer: "[04 // AZURE APP INSIGHTS]",
+          layer: "04 · Azure App Insights",
           detail: "Confirm zero unhandled exceptions or orphaned retry jobs prior to release sign-off.",
         },
       ],
     },
     api: {
-      title: "trace://integration-and-sql-sync",
+      title: "integration-and-sql-sync",
       steps: [
         {
-          layer: "[01 // 3RD-PARTY SYSTEM EXCHANGE]",
-          detail: "Validate external webhooks, automated import/export file processing, and API contracts.",
+          layer: "01 · External System Exchange",
+          detail: "Validate third-party webhooks, automated import/export file processing, and API contracts.",
         },
         {
-          layer: "[02 // DATA MAPPING & DEDUPLICATION]",
+          layer: "02 · Data Mapping & Deduplication",
           detail: "Verify record matching, config rules, boundary inputs, and duplicate record handling.",
         },
         {
-          layer: "[03 // SQL SERVER INTEGRITY]",
+          layer: "03 · SQL Server Integrity",
           detail: "Query SQL Server directly to ensure persisted database state matches API payloads.",
         },
         {
-          layer: "[04 // BROWSERSTACK CROSS-PLATFORM]",
+          layer: "04 · BrowserStack Cross-Platform",
           detail: "Confirm web & mobile UIs render synchronized backend truth across target browsers.",
         },
       ],
     },
     prod: {
-      title: "trace://production-incident-rca",
+      title: "production-incident-rca",
       steps: [
         {
-          layer: "[01 // APPLICATION INSIGHTS TELEMETRY]",
+          layer: "01 · Application Insights Telemetry",
           detail: "Trace request IDs, dependency latencies, and API error payloads around incident timestamp.",
         },
         {
-          layer: "[02 // DATA & REPRO CORRELATION]",
+          layer: "02 · Data & Repro Correlation",
           detail: "Reconstruct failing payload and audit affected SQL Server records to isolate root cause.",
         },
         {
-          layer: "[03 // REGRESSION SUITE UPDATE]",
+          layer: "03 · Regression Suite Update",
           detail: "Codify edge case into structured API / Playwright / Appium regression checks.",
         },
         {
-          layer: "[04 // AZURE DEVOPS RELEASE GATE]",
+          layer: "04 · Azure DevOps Release Gate",
           detail: "Validate deployment pipeline and post-deploy smoke checks before production rollout.",
         },
       ],
@@ -162,16 +113,17 @@
     if (termTitle) termTitle.textContent = data.title;
     if (!termBody) return;
     termBody.replaceChildren();
-    data.steps.forEach((step) => {
+    data.steps.forEach((step, idx) => {
       const row = document.createElement("div");
-      row.className = "nx-trace-row";
+      row.className = "trace-row";
+      row.style.setProperty("--step-d", idx * 55 + "ms");
 
       const l = document.createElement("span");
-      l.className = "nx-trace-layer";
+      l.className = "trace-layer";
       l.textContent = step.layer;
 
       const d = document.createElement("span");
-      d.className = "nx-trace-detail";
+      d.className = "trace-detail";
       d.textContent = step.detail;
 
       row.append(l, d);
@@ -194,180 +146,48 @@
   });
 
   // =========================================================
-  // 4. GPU CURSOR, RETICLE TILT, MAGNETIC CTA & SPECULAR CARDS
+  // 3. LERPED SMOOTH SCROLL CHOREOGRAPHY (Liquid-smooth physics)
   // =========================================================
-  const cursorAura = document.getElementById("nxCursorAura");
-  const cursorRing = document.getElementById("nxCursorRing");
-  const reticlePanel = document.getElementById("nxReticlePanel");
-  const coordReadout = document.getElementById("nxCoordReadout");
-
-  let targetX = -200;
-  let targetY = -200;
-  let ringX = -200;
-  let ringY = -200;
-  let auraX = -200;
-  let auraY = -200;
-  let cursorRaf = 0;
-
-  function tickCursor() {
-    ringX += (targetX - ringX) * 0.36;
-    ringY += (targetY - ringY) * 0.36;
-    auraX += (targetX - auraX) * 0.14;
-    auraY += (targetY - auraY) * 0.14;
-
-    if (cursorRing) {
-      cursorRing.style.transform =
-        "translate3d(" + ringX.toFixed(1) + "px," + ringY.toFixed(1) + "px,0)";
-    }
-    if (cursorAura) {
-      cursorAura.style.transform =
-        "translate3d(" + auraX.toFixed(1) + "px," + auraY.toFixed(1) + "px,0)";
-    }
-
-    const settled =
-      Math.abs(targetX - ringX) < 0.2 &&
-      Math.abs(targetY - ringY) < 0.2 &&
-      Math.abs(targetX - auraX) < 0.2 &&
-      Math.abs(targetY - auraY) < 0.2;
-
-    if (!settled && !motionPaused) {
-      cursorRaf = requestAnimationFrame(tickCursor);
-    } else {
-      cursorRaf = 0;
-    }
-  }
-
-  if (isDesktopPointer() && !reducedMotion) {
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        body.classList.add("cursor-active");
-        if (!motionPaused && !cursorRaf) {
-          cursorRaf = requestAnimationFrame(tickCursor);
-        }
-
-        if (coordReadout) {
-          coordReadout.textContent =
-            "X: " +
-            String(Math.round(e.clientX)).padStart(3, "0") +
-            " · Y: " +
-            String(Math.round(e.clientY)).padStart(3, "0");
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener("mouseleave", () => {
-      body.classList.remove("cursor-active");
-    });
-
-    document.querySelectorAll("a, button").forEach((el) => {
-      el.addEventListener("mouseenter", () => body.classList.add("cursor-hover"));
-      el.addEventListener("mouseleave", () => body.classList.remove("cursor-hover"));
-    });
-
-    // Specular card sheen
-    document.querySelectorAll(".nx-specular").forEach((card) => {
-      card.addEventListener(
-        "pointermove",
-        (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", e.clientX - r.left + "px");
-          card.style.setProperty("--my", e.clientY - r.top + "px");
-        },
-        { passive: true }
-      );
-    });
-
-    // Magnetic CTA pull (clamped ±6px / ±5px)
-    document.querySelectorAll(".nx-magnetic").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        if (motionPaused) return;
-        const r = btn.getBoundingClientRect();
-        const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 6;
-        const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 5;
-        btn.style.setProperty("--mag-x", Math.max(-6, Math.min(6, dx)).toFixed(2) + "px");
-        btn.style.setProperty("--mag-y", Math.max(-5, Math.min(5, dy)).toFixed(2) + "px");
-      });
-      btn.addEventListener("mouseleave", () => {
-        btn.style.setProperty("--mag-x", "0px");
-        btn.style.setProperty("--mag-y", "0px");
-      });
-    });
-
-    // Reticle 3D tilt
-    if (reticlePanel) {
-      reticlePanel.addEventListener("pointermove", (e) => {
-        if (motionPaused) return;
-        const r = reticlePanel.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        reticlePanel.style.setProperty("--tilt-x", (-ny * 6).toFixed(2) + "deg");
-        reticlePanel.style.setProperty("--tilt-y", (nx * 6).toFixed(2) + "deg");
-      });
-      reticlePanel.addEventListener("mouseleave", () => {
-        reticlePanel.style.setProperty("--tilt-x", "0deg");
-        reticlePanel.style.setProperty("--tilt-y", "0deg");
-      });
-    }
-  }
-
-  // =========================================================
-  // 5. SCROLL CHOREOGRAPHY (STICKY HERO, TRACK, SPLIT DOORS, HUD)
-  // =========================================================
-  const header = document.getElementById("nxHeader");
-  const heroStage = document.getElementById("chapter-hero");
-  const heroSticky = document.getElementById("nxHeroSticky");
+  const header = document.getElementById("siteHeader");
   const casesSection = document.getElementById("chapter-cases");
   const trackStage = document.getElementById("chapter-builds");
   const trackEl = document.getElementById("nxTrack");
-  const splitStage = document.getElementById("chapter-background");
-  const chapters = Array.from(document.querySelectorAll(".nx-chapter"));
-  const navLinks = Array.from(document.querySelectorAll(".nx-nav-link"));
-  const hudCounter = document.getElementById("nxHudCounter");
-  const hudLabel = document.getElementById("nxHudLabel");
-  const hudTicks = document.getElementById("nxHudTicks");
-  const motionToggle = document.getElementById("nxMotionToggle");
   const trackPrev = document.getElementById("trackPrev");
   const trackNext = document.getElementById("trackNext");
+  const chapters = Array.from(document.querySelectorAll(".chapter"));
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const hudIndex = document.getElementById("hudIndex");
+  const hudName = document.getElementById("hudName");
+  const hudDots = document.getElementById("hudDots");
 
   function clamp01(v) {
     return Math.max(0, Math.min(1, v));
   }
 
-  function safeWordTrim(text, maxLen) {
-    const clean = String(text || "").trim();
-    if (clean.length <= maxLen) return clean;
-    const trimmed = clean.slice(0, maxLen).replace(/\s+\S*$/, "");
-    return trimmed || clean.slice(0, maxLen);
-  }
-
-  // Build Chapter HUD Ticks
-  const tickBtns = [];
-  if (hudTicks && chapters.length) {
+  // Build Floating Section Dots
+  const dotBtns = [];
+  if (hudDots && chapters.length) {
     chapters.forEach((ch, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "nx-hud-tick" + (idx === 0 ? " active" : "");
-      btn.setAttribute("aria-label", "Jump to " + (ch.dataset.label || "section"));
-      btn.addEventListener("click", () => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "hud-dot" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", "Jump to " + (ch.dataset.chapter || "section"));
+      dot.addEventListener("click", () => {
         if (idx === 0) {
-          window.scrollTo({ top: 0, behavior: motionPaused ? "auto" : "smooth" });
+          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
         } else {
-          ch.scrollIntoView({ behavior: motionPaused ? "auto" : "smooth" });
+          ch.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
         }
       });
-      hudTicks.appendChild(btn);
-      tickBtns.push(btn);
+      hudDots.appendChild(dot);
+      dotBtns.push(dot);
     });
   }
 
-  // Compute Horizontal Track Travel (--h-travel)
+  // Horizontal Travel Math
   function computeTrackTravel() {
     if (!trackEl) return;
-    const cards = trackEl.querySelectorAll(".nx-track-card");
+    const cards = trackEl.querySelectorAll(".track-card");
     if (!cards.length) return;
     const lastCard = cards[cards.length - 1];
     const trackRect = trackEl.getBoundingClientRect();
@@ -383,27 +203,25 @@
     document.fonts.ready.then(computeTrackTravel);
   }
 
-  // Track Arrow Buttons
   function scrollTrackBy(dir) {
     if (!trackStage) return;
     if (window.innerWidth < 1024) {
-      const vp = trackStage.querySelector(".nx-track-viewport");
+      const vp = trackStage.querySelector(".track-viewport");
       if (vp) vp.scrollBy({ left: dir * 320, behavior: "smooth" });
       return;
     }
     const maxScroll = Math.max(1, trackStage.offsetHeight - window.innerHeight);
-    window.scrollBy({ top: dir * (maxScroll * 0.24), behavior: "smooth" });
+    window.scrollBy({ top: dir * (maxScroll * 0.25), behavior: "smooth" });
   }
 
   if (trackPrev) trackPrev.addEventListener("click", () => scrollTrackBy(-1));
   if (trackNext) trackNext.addEventListener("click", () => scrollTrackBy(1));
 
-  // Horizontal Wheel deltaX support when inside track stage
   if (trackStage) {
     trackStage.addEventListener(
       "wheel",
       (e) => {
-        if (window.innerWidth < 1024 || motionPaused) return;
+        if (window.innerWidth < 1024 || reducedMotion) return;
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
           e.preventDefault();
           window.scrollBy(0, e.deltaX);
@@ -413,17 +231,19 @@
     );
   }
 
-  // Scroll Update Loop
+  // Lerp State for Smooth Transitions
+  let targetHeroP = 0;
+  let currHeroP = 0;
+  let targetTrackP = 0;
+  let currTrackP = 0;
   let lastScrollY = window.scrollY;
-  let scrollRaf = 0;
+  let animRaf = 0;
 
-  function updateScrollEffects() {
-    scrollRaf = 0;
+  function computeScrollTargets() {
     const y = window.scrollY;
     const vh = window.innerHeight || 800;
     const isDesktop = window.innerWidth >= 1024;
 
-    // 1. Smart Auto-Hide Header
     if (header) {
       if (isDesktop && y > 140 && y > lastScrollY + 4) {
         header.classList.add("is-hidden");
@@ -433,58 +253,32 @@
     }
     lastScrollY = y;
 
-    // 2. Sticky Hero Recede (scale 1 -> 0.88, brightness 1 -> 0.42)
-    if (heroSticky && heroStage && casesSection && isDesktop && !motionPaused) {
+    if (casesSection && isDesktop && !reducedMotion) {
       const casesTop = casesSection.getBoundingClientRect().top;
-      const pHero = clamp01((vh - casesTop) / vh);
-      const scale = 1 - pHero * 0.12;
-      const bright = 1 - pHero * 0.58;
-      heroSticky.style.transform = "scale(" + scale.toFixed(4) + ")";
-      heroSticky.style.filter = "brightness(" + bright.toFixed(3) + ")";
-    } else if (heroSticky) {
-      heroSticky.style.transform = "";
-      heroSticky.style.filter = "";
+      targetHeroP = clamp01((vh - casesTop) / vh);
+    } else {
+      targetHeroP = 0;
     }
 
-    // 3. Pinned Horizontal Track Progress (--p-track finishes at 88%)
     if (trackStage && isDesktop) {
       const rect = trackStage.getBoundingClientRect();
       const total = Math.max(1, trackStage.offsetHeight - vh);
-      const raw = clamp01(-rect.top / total);
-      const pTrack = clamp01(raw / 0.88);
-      root.style.setProperty("--p-track", pTrack.toFixed(4));
+      targetTrackP = clamp01(clamp01(-rect.top / total) / 0.88);
     } else {
-      root.style.setProperty("--p-track", "0");
+      targetTrackP = 0;
     }
 
-    // 4. Twin Split-Door Curtain (58% -> 8% viewport)
-    if (splitStage && isDesktop && !motionPaused) {
-      const rect = splitStage.getBoundingClientRect();
-      const pDoors = clamp01((vh * 0.58 - rect.top) / (vh * 0.5));
-      root.style.setProperty("--p-doors", pDoors.toFixed(4));
-    } else {
-      root.style.setProperty("--p-doors", "1");
-    }
-
-    // 5. Chapter Telemetry HUD & Active Nav (Forward DOM order)
+    // Active Section HUD
     let activeIdx = 0;
     chapters.forEach((ch, idx) => {
-      const r = ch.getBoundingClientRect();
-      if (r.top <= vh * 0.48) activeIdx = idx;
+      if (ch.getBoundingClientRect().top <= vh * 0.45) activeIdx = idx;
     });
 
     const activeCh = chapters[activeIdx];
     if (activeCh) {
-      if (hudCounter) {
-        hudCounter.textContent =
-          String(activeIdx + 1).padStart(2, "0") +
-          " / " +
-          String(chapters.length).padStart(2, "0");
-      }
-      if (hudLabel) {
-        hudLabel.textContent = safeWordTrim(activeCh.dataset.label || "Overview", 16);
-      }
-      tickBtns.forEach((t, i) => t.classList.toggle("active", i === activeIdx));
+      if (hudIndex) hudIndex.textContent = String(activeIdx + 1).padStart(2, "0");
+      if (hudName) hudName.textContent = activeCh.dataset.chapter || "Overview";
+      dotBtns.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
 
       const activeId = activeCh.getAttribute("id");
       navLinks.forEach((link) => {
@@ -492,60 +286,60 @@
       });
     }
 
-    // 6. Sweep Masked Clip-Path Wipes on Scroll
-    sweepWipes();
-  }
-
-  function requestScrollTick() {
-    if (!scrollRaf) {
-      scrollRaf = requestAnimationFrame(updateScrollEffects);
+    if (!animRaf) {
+      animRaf = requestAnimationFrame(stepLerp);
     }
   }
 
-  window.addEventListener("scroll", requestScrollTick, { passive: true });
-  window.addEventListener("resize", requestScrollTick, { passive: true });
+  function stepLerp() {
+    const ease = reducedMotion ? 1 : 0.14;
+    currHeroP += (targetHeroP - currHeroP) * ease;
+    currTrackP += (targetTrackP - currTrackP) * ease;
 
-  // =========================================================
-  // 6. MASKED CLIP-PATH WIPES (threshold: 0 + bounding-box sweep)
-  // =========================================================
-  const wipeEls = Array.from(document.querySelectorAll(".nx-wipe"));
+    root.style.setProperty("--p-hero", currHeroP.toFixed(4));
+    root.style.setProperty("--p-track", currTrackP.toFixed(4));
 
-  function sweepWipes() {
-    const vh = window.innerHeight || 800;
-    wipeEls.forEach((el) => {
-      if (el.classList.contains("is-revealed")) return;
-      const r = el.getBoundingClientRect();
-      if (r.top < vh * 0.94 && r.bottom > 0) {
-        el.classList.add("is-revealed");
-      }
-    });
-  }
+    const settled =
+      Math.abs(targetHeroP - currHeroP) < 0.0008 &&
+      Math.abs(targetTrackP - currTrackP) < 0.0008;
 
-  if (!reducedMotion && wipeEls.length) {
-    body.classList.add("js-motion");
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-revealed");
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0 }
-      );
-      wipeEls.forEach((el) => io.observe(el));
+    if (!settled) {
+      animRaf = requestAnimationFrame(stepLerp);
     } else {
-      wipeEls.forEach((el) => el.classList.add("is-revealed"));
+      currHeroP = targetHeroP;
+      currTrackP = targetTrackP;
+      root.style.setProperty("--p-hero", currHeroP.toFixed(4));
+      root.style.setProperty("--p-track", currTrackP.toFixed(4));
+      animRaf = 0;
     }
-    sweepWipes();
   }
 
+  window.addEventListener("scroll", computeScrollTargets, { passive: true });
+  window.addEventListener("resize", computeScrollTargets, { passive: true });
+  computeScrollTargets();
+
   // =========================================================
-  // 7. KPI METRIC COUNT-UP (tabular-nums, SEO HTML preserved)
+  // 4. SMOOTH INTERSECTION REVEALS + KPI COUNT-UP
   // =========================================================
-  const kpiVals = document.querySelectorAll(".nx-kpi-val[data-count]");
+  const revealEls = document.querySelectorAll(".reveal");
+  if (!reducedMotion && "IntersectionObserver" in window && revealEls.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  const kpiVals = document.querySelectorAll(".kpi-val[data-count]");
   if (!reducedMotion && "IntersectionObserver" in window && kpiVals.length) {
     const kpiIo = new IntersectionObserver(
       (entries) => {
@@ -557,44 +351,23 @@
           const decimals = parseInt(el.dataset.decimals || "0", 10);
           const suffix = el.dataset.suffix || "";
           const start = performance.now();
-          const dur = 650;
+          const dur = 600;
 
-          function stepCount(now) {
+          function tick(now) {
             const t = Math.min(1, (now - start) / dur);
             const eased = 1 - Math.pow(1 - t, 3);
-            const val = (target * eased).toFixed(decimals);
-            el.textContent = val + suffix;
+            el.textContent = (target * eased).toFixed(decimals) + suffix;
             if (t < 1) {
-              requestAnimationFrame(stepCount);
+              requestAnimationFrame(tick);
             } else {
               el.textContent = target.toFixed(decimals) + suffix;
             }
           }
-          requestAnimationFrame(stepCount);
+          requestAnimationFrame(tick);
         });
       },
       { threshold: 0.2 }
     );
     kpiVals.forEach((el) => kpiIo.observe(el));
   }
-
-  // =========================================================
-  // 8. MOTION TOGGLE IN HUD
-  // =========================================================
-  function syncMotionState() {
-    body.classList.toggle("motion-paused", motionPaused);
-    if (motionToggle) {
-      motionToggle.textContent = motionPaused ? "MOTION: PAUSED" : "MOTION: ON";
-    }
-    updateScrollEffects();
-  }
-
-  if (motionToggle) {
-    motionToggle.addEventListener("click", () => {
-      motionPaused = !motionPaused;
-      syncMotionState();
-    });
-  }
-
-  syncMotionState();
 })();
