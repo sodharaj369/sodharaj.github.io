@@ -9,6 +9,52 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // =========================================================
+  // 0. SMOOTH SPLIT-DOOR PRELOADER (LCP-safe & bfcache-safe)
+  // =========================================================
+  const preloader = document.getElementById("sitePreloader");
+  const loaderPct = document.getElementById("loaderPct");
+  const loaderFill = document.getElementById("loaderFill");
+
+  function openPreloader() {
+    if (!preloader || preloader.classList.contains("is-opening")) return;
+    if (loaderPct) loaderPct.textContent = "100%";
+    if (loaderFill) loaderFill.style.transform = "scaleX(1)";
+    preloader.classList.add("is-opening");
+    setTimeout(() => {
+      preloader.classList.add("is-done");
+    }, 580);
+  }
+
+  if (preloader && !reducedMotion) {
+    const seen = sessionStorage.getItem("rs_loader_seen") === "1";
+    const duration = seen ? 220 : 460;
+    const start = performance.now();
+
+    function stepLoader(now) {
+      const raw = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - raw, 2);
+      if (loaderPct) loaderPct.textContent = String(Math.round(eased * 100)).padStart(2, "0") + "%";
+      if (loaderFill) loaderFill.style.transform = "scaleX(" + eased.toFixed(4) + ")";
+      if (raw < 1) {
+        requestAnimationFrame(stepLoader);
+      } else {
+        sessionStorage.setItem("rs_loader_seen", "1");
+        openPreloader();
+      }
+    }
+    requestAnimationFrame(stepLoader);
+    setTimeout(openPreloader, 1100);
+  } else if (preloader) {
+    preloader.classList.add("is-done");
+  }
+
+  window.addEventListener("pageshow", () => {
+    if (preloader) {
+      preloader.classList.add("is-opening", "is-done");
+    }
+  });
+
+  // =========================================================
   // 1. COPY EMAIL + TOAST
   // =========================================================
   const copyEmailBtn = document.getElementById("copyEmailBtn");
