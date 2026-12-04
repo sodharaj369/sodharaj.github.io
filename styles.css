@@ -1286,11 +1286,28 @@ button {
   align-items: start;
 }
 
+.stack-group {
+  margin-top: 22px;
+}
+
+.stack-group + .stack-group {
+  margin-top: 16px;
+}
+
+.stack-group-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #60a5fa;
+  margin-bottom: 10px;
+}
+
 .stack-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 22px;
 }
 
 .stack-chips span {
