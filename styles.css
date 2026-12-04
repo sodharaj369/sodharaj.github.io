@@ -910,6 +910,13 @@ a {
   font-size: 1.02rem;
 }
 
+.bg-item-top strong small {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
 .bg-item-top span {
   font-family: var(--font-mono);
   font-size: 0.75rem;

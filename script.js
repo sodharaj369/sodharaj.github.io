@@ -86,23 +86,23 @@
       ],
     },
     api: {
-      title: "trace://api-to-sql-correlation",
+      title: "trace://integration-and-sql-sync",
       steps: [
         {
-          layer: "[01 · Auth & Contract Check]",
-          detail: "Validate token scope, boundary inputs, and schema rules in Swagger / Postman suites.",
+          layer: "[01 · External System Exchange]",
+          detail: "Validate third-party webhooks, file import/export pipelines, and Swagger/Postman contracts.",
         },
         {
-          layer: "[02 · Business Rule Matrix]",
-          detail: "Test negative paths, currency rounding, permissions, and malformed payloads.",
+          layer: "[02 · Data Mapping & Dedup Rules]",
+          detail: "Test record matching, configuration flags, boundary inputs, and duplicate record handling.",
         },
         {
-          layer: "[03 · Database State Assertion]",
-          detail: "Query SQL Server directly to ensure API response matches persisted rows, not cached DTOs.",
+          layer: "[03 · SQL Server Integrity Check]",
+          detail: "Query SQL Server directly to ensure synced records match API payloads with zero orphaned rows.",
         },
         {
-          layer: "[04 · UI State Sync]",
-          detail: "Verify web & mobile views reflect final backend truth without stale client state.",
+          layer: "[04 · Cross-Platform UI Sync]",
+          detail: "Verify web & mobile views on BrowserStack reflect final backend state consistently.",
         },
       ],
     },
