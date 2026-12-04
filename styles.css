@@ -791,7 +791,8 @@ button {
   color: var(--light-text);
 }
 
-.case-split {
+.case-split,
+.case-trio {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
@@ -799,6 +800,10 @@ button {
   margin-bottom: 18px;
   border-top: 1px solid var(--light-border);
   border-bottom: 1px solid var(--light-border);
+}
+
+.case-trio {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .split-label {
@@ -811,10 +816,15 @@ button {
   margin-bottom: 4px;
 }
 
-.case-split p {
+.case-split p,
+.case-trio p {
   margin: 0;
   font-size: 0.9rem;
   color: var(--light-muted);
+}
+
+.case-trio strong {
+  color: var(--light-text);
 }
 
 .case-foot {
@@ -1453,7 +1463,8 @@ button {
 
   .kpi-strip,
   .cases-grid,
-  .case-split {
+  .case-split,
+  .case-trio {
     grid-template-columns: 1fr;
   }
 

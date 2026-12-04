@@ -240,27 +240,34 @@
         <div class="cases-grid">
           <article class="case-card case-featured reveal">
             <div class="case-top">
-              <span class="case-badge">01 · UK Fintech &amp; EdTech</span>
+              <span class="case-badge">01 · Incident Spotlight &amp; UK Fintech</span>
               <span class="case-org">ParentPay Group (via Waytoweb Solutions) · UK Remote</span>
             </div>
-            <h3>Payments, Third-Party Integrations &amp; Data Sync</h3>
+            <h3>Catching Silent Notification &amp; Payment Integration Failures</h3>
             <p class="case-desc">
-              3.5+ years as Dedicated Senior Test Consultant safeguarding interconnected UK payment platforms, external
-              partner integrations, and financial reconciliation pipelines.
+              3.5+ years as Dedicated Senior Test Consultant safeguarding UK EdTech payment platforms, third-party
+              integrations, and financial data sync—catching subtle state mismatches between UI, APIs, and databases.
             </p>
-            <div class="case-split">
+            <div class="case-trio">
               <div>
-                <span class="split-label">Scope</span>
-                <p>Payment processing, refunds, retries, third-party data exchange, record matching, duplicate handling,
-                  and automated file import/export.</p>
+                <span class="split-label">Risk Spotted (Anonymised)</span>
+                <p>Push notifications silently failed when device <strong>FCM tokens</strong> went stale across re-logins
+                  or app updates—even while the client UI showed the flow as complete.</p>
               </div>
               <div>
-                <span class="split-label">Verification Stack</span>
-                <p>Postman &amp; Swagger REST checks correlated with SQL Server truth, BrowserStack cross-platform
-                  testing, and Azure App Insights.</p>
+                <span class="split-label">My Investigation</span>
+                <p>Reproduced the re-login token lifecycle across mobile builds, audited token registration APIs in
+                  Postman/Swagger, verified stored device tokens in <strong>SQL Server</strong>, and traced dispatch
+                  failures in <strong>Azure App Insights</strong>.</p>
+              </div>
+              <div>
+                <span class="split-label">Fix &amp; Ongoing Scope</span>
+                <p>Verified stale FCM tokens rotate cleanly on auth refresh and dispatch states match DB/App Insights
+                  logs—alongside payment retries, refunds, record matching, duplicate handling, and BrowserStack testing.</p>
               </div>
             </div>
             <div class="tag-row">
+              <span>FCM Token &amp; Notifications</span>
               <span>Payments &amp; Reconciliation</span>
               <span>3rd-Party Integrations</span>
               <span>SQL Server</span>
@@ -271,37 +278,42 @@
 
           <article class="case-card reveal">
             <div class="case-top">
-              <span class="case-badge">02 · Enterprise SME</span>
-              <span class="case-org">Waytoweb Solutions</span>
+              <span class="case-badge">02 · QA Lead &amp; Domain SME</span>
+              <span class="case-org">Waytoweb &amp; Safal Infotech</span>
             </div>
-            <h3>Global Enterprise Booking Workflows</h3>
+            <h3>Release Ownership, Risk Prioritisation &amp; Mentoring</h3>
             <p class="case-desc">
-              Subject Matter Expert (SME) for high-stakes enterprise booking platforms serving
-              <strong>Shell, Intel, Jaguar Land Rover</strong>, and European universities—leading UAT and Azure DevOps
-              release sign-offs.
+              Served as <strong>Domain SME</strong> for enterprise booking platforms used by <strong>Shell, Intel,
+              Jaguar Land Rover</strong>, and European universities—owning pre-release <strong>Azure DevOps</strong>
+              sign-off, prioritising risk-based coverage under tight deadlines, and <strong>training junior QA
+              engineers</strong> on test design and defect triage.
             </p>
             <div class="tag-row">
+              <span>Release Sign-Off</span>
               <span>Domain SME</span>
+              <span>Junior QA Mentoring</span>
               <span>Azure DevOps</span>
-              <span>UAT &amp; Release QA</span>
             </div>
           </article>
 
           <article class="case-card reveal">
             <div class="case-top">
-              <span class="case-badge">03 · Mobile Automation</span>
-              <span class="case-org">Open Source</span>
+              <span class="case-badge">03 · Mobile Automation · Xamarin → MAUI</span>
+              <span class="case-org">Open Source · On-Demand Release Benchmark</span>
             </div>
-            <h3>ParentPay POS Endurance Framework</h3>
+            <h3>ParentPay POS Endurance &amp; MAUI Benchmark Suite</h3>
             <p class="case-desc">
-              Built <strong>POSStressTest</strong>—a modular load and endurance automation suite for Android Point of
-              Service terminals under sustained bulk-order stress.
+              Built <strong>POSStressTest</strong> during the <strong>Xamarin-to-.NET MAUI upgrade</strong> to benchmark
+              performance and stability before major POS builds. Includes <strong>Normal</strong> (human-paced) and
+              <strong>Rapid</strong> (max-speed load testing to surface timing errors) modes, plus <strong>self-healing
+              ADB recovery</strong> that auto-detects and reconnects dropped devices during unattended runs.
             </p>
             <div class="case-foot">
               <div class="tag-row">
-                <span>Node.js</span>
+                <span>Node.js · Appium v2</span>
                 <span>WebdriverIO v8</span>
-                <span>Appium v2</span>
+                <span>Self-Healing ADB</span>
+                <span>Normal &amp; Rapid Modes</span>
               </div>
               <a class="text-link" href="https://github.com/sodharaj369/POSStressTest" target="_blank"
                 rel="noopener noreferrer">
@@ -387,8 +399,8 @@
               </div>
               <h3>POSStressTest</h3>
               <p>
-                Automated mobile endurance &amp; load suite built for the ParentPay POS Android terminal using Node.js,
-                WebdriverIO v8, and Appium v2.
+                Built for the Xamarin-to-.NET MAUI upgrade on ParentPay POS—featuring Normal &amp; Rapid load modes,
+                self-healing ADB device detection, and memory leak tracking.
               </p>
               <div class="tc-foot">
                 <span>Node.js · Appium v2</span>
@@ -556,8 +568,8 @@
                 <span>Feb 2022 – Present</span>
               </div>
               <p class="exp-role">Senior QA Engineer (Senior Quality Analyst) · Ahmedabad</p>
-              <p class="exp-note">UK fintech payments, REST API &amp; SQL validation, Azure DevOps releases, and
-                enterprise booking SME (Shell, Intel, JLR).</p>
+              <p class="exp-note">UK fintech payments, REST API &amp; SQL validation, Azure DevOps release readiness,
+                enterprise booking SME (Shell, Intel, JLR), and junior QA mentoring.</p>
             </article>
 
             <article class="exp-card reveal">
